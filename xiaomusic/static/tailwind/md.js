@@ -966,19 +966,9 @@ function timedShutDown(cmd) {
 }
 
 // 绑定点击事件，显示弹窗
-$('#version').on('click', function () {
-  $.get("https://xdocs.hanxi.cc/versions.json", function (data, status) {
-    console.log(data);
-    const versionSelect = document.getElementById("update-version");
-    versionSelect.innerHTML = "";
-    data.forEach((item) => {
-      const option = document.createElement("option");
-      option.value = item.version;
-      option.textContent = item.version;
-      versionSelect.appendChild(option);
-    });
-  });
-  $('#update-component').show();
+$('#version').on('click', function (event) {
+  event.preventDefault();
+  window.open('https://cosmicwalter.github.io/xiaomusic/changes.html', '_blank', 'noopener,noreferrer');
 });
 
 // 关闭更新弹窗

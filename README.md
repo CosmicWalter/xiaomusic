@@ -2,18 +2,24 @@
 
 ## 新版 Web 界面
 
-打开 XiaoMusic 的首页即可使用新版。手机和电脑共用曲库、歌单、播放设备和管理功能。首次优先选择已配置的小爱音箱，也可以切到本机浏览器。经典界面入口为 `/classic`。
+**[站点与使用文档](https://cosmicwalter.github.io/xiaomusic/)**
 
-修改前端后，从仓库根目录运行 `npm --prefix web ci` 和 `npm --prefix web run build`。构建产物放入包内的静态目录，由现有 XiaoMusic 服务同源提供。更新服务器时请保留音乐、会话配置和启动脚本，并在切换后验证权限、曲库和实际播放。
+桌面端有侧栏和底部播放器，手机端有底部导航、迷你播放器和全屏「正在播放」。打开 XiaoMusic 的首页即可使用新版。曲库、歌单、搜索和音箱控制在同一个界面里，也可以切到本机浏览器播放。旧版入口为 `/classic`。
+
+![XiaoMusic 桌面版曲库和底部播放器](docs/public/images/music-ui-desktop.png)
+
+<img src="docs/public/images/music-ui-mobile.png" alt="XiaoMusic 手机端曲库、迷你播放器和底部导航" width="300">
+
+截图使用示例曲库。首次设置小米账号、音箱和曲库，请参阅站点的使用指南。
+
+修改前端后，从仓库根目录运行 `npm --prefix web ci` 和 `npm --prefix web run build`。构建产物由现有 XiaoMusic 服务同源提供。
 
 > [!IMPORTANT]
-> **📢 项目停止维护通知**
+> **上游项目维护说明**
 >
-> 因个人精力有限，需将重心转移到其他项目，本项目将停止维护，不再接受新功能开发与 bug 修复，已有 issue 与 PR 也不再处理。
+> [hanxi/xiaomusic](https://github.com/hanxi/xiaomusic) 已停止维护。本 fork 由 CosmicWalter 维护新版 Web 界面。
 >
-> 后续推荐使用社区接力项目：**[songloft-org/songloft](https://github.com/songloft-org/songloft)**，欢迎大家迁移、参与共建。
->
-> 衷心感谢一路以来所有用户的支持与陪伴 ❤️
+> 上游推荐的社区接力项目为 [songloft-org/songloft](https://github.com/songloft-org/songloft)。
 
 [![GitHub License](https://img.shields.io/github/license/hanxi/xiaomusic)](https://github.com/hanxi/xiaomusic)
 [![Docker Image Version](https://img.shields.io/docker/v/hanxi/xiaomusic?sort=semver&label=docker%20image)](https://hub.docker.com/r/hanxi/xiaomusic)
@@ -32,9 +38,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/hanxi/xiaomusic">🏠 GitHub</a> •
-  <a href="https://xdocs.hanxi.cc/">📖 文档</a> •
-  <a href="https://github.com/hanxi/xiaomusic/issues/99">💬 FAQ</a> •
+  <a href="https://github.com/CosmicWalter/xiaomusic">🏠 GitHub</a> •
+  <a href="https://cosmicwalter.github.io/xiaomusic/">📖 文档</a> •
+  <a href="https://cosmicwalter.github.io/xiaomusic/faq.html">💬 FAQ</a> •
   <a href="#-讨论区">💭 讨论区</a>
 </p>
 

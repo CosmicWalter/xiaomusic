@@ -1,70 +1,38 @@
-import { loadEnv, defineConfig } from 'vitepress'
-import AutoSidebar from 'vite-plugin-vitepress-auto-sidebar';
-import GitHubIssuesPlugin from './vitepress-plugin-github-issues.mts';
+import { defineConfig } from 'vitepress'
 
-export default async ({ mode }) => {
-  const env = loadEnv(mode || '', process.cwd())
-  return defineConfig({
-    title: "XiaoMusic",
-    description: "XiaoMusic doc",
-    themeConfig: {
-      // https://vitepress.dev/reference/default-theme-config
-      nav: [
-        { text: 'Guide', link: '/issues' },
-        { text: 'Admin', link: 'https://x.hanxi.cc' },
-      ],
+const project = 'https://github.com/CosmicWalter/xiaomusic'
+const base = '/xiaomusic/'
 
-      socialLinks: [
-        { icon: 'github', link: 'https://github.com/hanxi/xiaomusic' }
-      ],
-
-      footer: {
-        message: '基于 MIT 许可发布',
-        copyright: `版权所有 © 2023-${new Date().getFullYear()} 涵曦`
-      },
-    },
-    sitemap: {
-      hostname: 'https://xdocs.hanxi.cc'
-    },
-    head: [
-      ['script', { defer: true, src: 'https://umami.hanxi.cc/script.js', 'data-website-id': '29cca3f5-e420-432b-adc7-8a1325d31c68' }]
+export default defineConfig({
+  lang: 'zh-CN',
+  title: 'XiaoMusic',
+  description: '由 CosmicWalter 维护的 XiaoMusic Web 界面与使用文档',
+  base,
+  srcExclude: ['issues/**'],
+  sitemap: {
+    hostname: 'https://cosmicwalter.github.io',
+    transformItems: items => items.map(item => ({ ...item, url: base + item.url })),
+  },
+  themeConfig: {
+    nav: [
+      { text: '新版界面', link: '/' },
+      { text: '使用指南', link: '/guide' },
+      { text: '常见问题', link: '/faq' },
+      { text: '更新记录', link: '/changes' },
     ],
-    lastUpdated: true,
-    markdown: {
-      lineNumbers: false, // 关闭代码块行号显示
-      // 自定义 markdown-it 插件
-      config: (md) => {
-        md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
-          const aIndex = tokens[idx].attrIndex('target');
-          if (aIndex < 0) {
-            tokens[idx].attrPush(['target', '_self']); // 将默认行为改为不使用 _blank
-          } else {
-            tokens[idx].attrs![aIndex][1] = '_self'; // 替换 _blank 为 _self
-          }
-          return self.renderToken(tokens, idx, options);
-        };
-      },
-    },
-    logLevel: 'warn',
-    vite: {
-      plugins: [
-        AutoSidebar({
-          path: '.',
-          collapsed: true,
-          titleFromFile: true,
-        }),
-        GitHubIssuesPlugin({
-          repo: 'hanxi/xiaomusic',
-          token: env.VITE_GITHUB_ISSUES_TOKEN,
-          replaceRules: [
-            {
-              baseUrl: 'https://github.com/hanxi/xiaomusic/issues',
-              targetUrl: '/issues',
-            },
-          ],
-          githubProxy: 'https://gproxy.hanxi.cc/proxy',
-        }),
+    socialLinks: [{ icon: 'github', link: project }],
+    sidebar: [{
+      text: 'XiaoMusic 文档',
+      items: [
+        { text: '使用指南', link: '/guide' },
+        { text: '常见问题', link: '/faq' },
+        { text: '更新记录', link: '/changes' },
       ],
-    }
-  })
-}
+    }],
+    footer: {
+      message: '基于 <a href="https://github.com/hanxi/xiaomusic">hanxi/xiaomusic</a>，采用 MIT 许可证。',
+      copyright: '由 CosmicWalter 维护的社区 fork。',
+    },
+    search: { provider: 'local' },
+  },
+})

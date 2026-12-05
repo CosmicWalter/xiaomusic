@@ -27,7 +27,7 @@
 
 <p align="center">
   <a href="https://github.com/hanxi/xiaomusic">🏠 GitHub</a> •
-  <a href="https://xdocs.hanxi.cc/">📖 文档</a> •
+  <a href="https://cosmicwalter.github.io/xiaomusic/">📖 文档</a> •
   <a href="https://github.com/hanxi/xiaomusic/issues/99">💬 FAQ</a> •
   <a href="#-讨论区">💭 讨论区</a>
 </p>
