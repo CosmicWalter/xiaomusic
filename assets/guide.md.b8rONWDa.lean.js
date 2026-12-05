@@ -1,0 +1,1 @@
+import{_ as i,c as s,ag as e,o as t}from"./chunks/framework.CqU2flGT.js";const k=JSON.parse('{"title":"使用指南","description":"","frontmatter":{},"headers":[],"relativePath":"guide.md","filePath":"guide.md"}'),l={name:"guide.md"};function r(n,a,h,o,p,d){return t(),s("div",null,a[0]||(a[0]=[e("",9)]))}const u=i(l,[["render",r]]);export{k as __pageData,u as default};

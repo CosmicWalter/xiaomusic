@@ -1,0 +1,1 @@
+import{_ as a,c as t,ag as r,o as i}from"./chunks/framework.CqU2flGT.js";const m=JSON.parse('{"title":"更新记录","description":"","frontmatter":{},"headers":[],"relativePath":"changes.md","filePath":"changes.md"}'),o={name:"changes.md"};function l(s,e,n,c,_,d){return i(),t("div",null,e[0]||(e[0]=[r("",4)]))}const p=a(o,[["render",l]]);export{m as __pageData,p as default};
