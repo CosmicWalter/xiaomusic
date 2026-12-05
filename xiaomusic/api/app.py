@@ -7,7 +7,9 @@ from typing import TYPE_CHECKING
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 from starlette.middleware.gzip import GZipMiddleware
+from starlette.requests import Request
 
 from xiaomusic import __version__
 from xiaomusic.api.dependencies import (
@@ -69,6 +71,31 @@ app.add_middleware(
 app.add_middleware(GZipMiddleware, minimum_size=500)
 
 
+class MusicStaticFiles(AuthStaticFiles):
+    """Point saved theme entry pages to the current player after authentication."""
+
+    legacy_entries = {
+        "index.html",
+        "default/index.html",
+        "tailwind/index.html",
+        "pure/index.html",
+        "xplayer/index.html",
+        "soundSpace/index.html",
+        "onlineSearch/index.html",
+        "iwebplayer/iwebplayer.html",
+    }
+
+    async def get_response(self, path, scope):
+        if (
+            scope["method"] in {"GET", "HEAD"}
+            and path in self.legacy_entries
+            and Request(scope).query_params.get("classic") != "1"
+            and os.path.isfile(os.path.join(self.directory, "music-ui", "index.html"))
+        ):
+            return RedirectResponse("/", headers={"Cache-Control": "no-store"})
+        return await super().get_response(path, scope)
+
+
 def HttpInit(_xiaomusic: "XiaoMusic"):
     """初始化 HTTP 服务器
 
@@ -80,7 +107,7 @@ def HttpInit(_xiaomusic: "XiaoMusic"):
 
     # 挂载静态文件
     folder = os.path.dirname(os.path.dirname(__file__))  # xiaomusic 目录
-    app.mount("/static", AuthStaticFiles(directory=f"{folder}/static"), name="static")
+    app.mount("/static", MusicStaticFiles(directory=f"{folder}/static"), name="static")
 
     # 注册所有路由
     from xiaomusic.api.routers import register_routers

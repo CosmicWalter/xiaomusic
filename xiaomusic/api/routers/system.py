@@ -60,6 +60,7 @@ def static_page(page: str):
     return os.path.join(folder, "static", page)
 
 
+@router.get("/index.html", include_in_schema=False)
 @router.get("/")
 async def read_index():
     page = static_page("music-ui/index.html")
